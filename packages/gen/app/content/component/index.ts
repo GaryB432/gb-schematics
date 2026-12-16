@@ -93,23 +93,27 @@ export function createComponentContent(
         ...typedPropsLines,
         "}",
         "",
-        propDeclaration,
+        propParts.length > 0 ? propDeclaration : "",
         "",
         "</script>",
-        "",
-
-        ...["<!-- ", ...specimen_declaration(true), "-->"],
-        "",
+      ];
+      if (options.prop.length > 0) {
+        code_lines.push(...["<!-- ", ...specimen_declaration(true), "-->", ""]);
+      }
+      code_lines.push(
         "<article>",
         ...propsShowLines,
+        `${maybePascalName} works`,
         "</article>",
         "",
+      );
+      code_lines.push(
         "<style>",
         "\tarticle {",
         "\t\tborder: thin solid silver",
         "\t}",
         "</style>",
-      ];
+      );
       test_lines.push(
         "import { page } from 'vitest/browser';",
         "import { describe, expect, it } from 'vitest';",
@@ -118,16 +122,14 @@ export function createComponentContent(
         `import ${maybePascalName} from './${maybePascalName}.svelte';`,
         "",
         `describe('${maybePascalName}', () => {`,
-        ...specimen_declaration(false).map(l=> "\t".concat(l)),
+        ...specimen_declaration(false).map((l) => "\t".concat(l)),
         "",
         "\tit('renders some list', async () => {",
         `\t\tvoid render(${maybePascalName}, ${tdex});`,
         "",
         "\t\tawait expect",
-        "\t\t\t.element(page.getByTestId('some-list'))",
-        "\t\t\t.toMatchTextContent(",
-        "\t\t\t\t'tbd',",
-        "\t\t\t);",
+        "\t\t\t.element(page.getByRole('article'))",
+        `\t\t\t.toMatchTextContent(/${maybePascalName} works/);`,
         "\t});",
         "});",
       );
