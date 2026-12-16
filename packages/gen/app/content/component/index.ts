@@ -28,8 +28,8 @@ export function createComponentContent(
 
   const testPath = format({
     dir: destination,
-    ext,
-    name: maybePascalName.concat(".spec.svelte"),
+    ext: "ts",
+    name: maybePascalName.concat(".svelte.spec"),
   });
 
   const propParts = options.prop.map((propInfo) => propInfo.split(":"));
@@ -60,7 +60,19 @@ export function createComponentContent(
     return `\t${simpleSnakeCase(propParts[0])}: ${val},`;
   });
 
-  const massignments = ["const specimen: Props = {", ...assignments, "}"];
+  function specimen_declaration(ts = true) {
+    return [
+      ts ? "const specimen: Props = {" : "const specimen = {",
+      ...assignments,
+      "}",
+    ];
+  }
+
+  const tdex = [
+    " {",
+    propParts.map((f) => simpleSnakeCase(f[0])).join(", "),
+    " }",
+  ].join(" ");
 
   const propDeclaration = [
     "let {",
@@ -86,7 +98,7 @@ export function createComponentContent(
         "</script>",
         "",
 
-        ...["<!-- ", ...massignments, "-->"],
+        ...["<!-- ", ...specimen_declaration(true), "-->"],
         "",
         "<article>",
         ...propsShowLines,
@@ -98,6 +110,27 @@ export function createComponentContent(
         "\t}",
         "</style>",
       ];
+      test_lines.push(
+        "import { page } from 'vitest/browser';",
+        "import { describe, expect, it } from 'vitest';",
+        "import { render } from 'vitest-browser-svelte';",
+        "",
+        `import ${maybePascalName} from './${maybePascalName}.svelte';`,
+        "",
+        `describe('${maybePascalName}', () => {`,
+        ...specimen_declaration(false).map(l=> "\t".concat(l)),
+        "",
+        "\tit('renders some list', async () => {",
+        `\t\tvoid render(${maybePascalName}, ${tdex});`,
+        "",
+        "\t\tawait expect",
+        "\t\t\t.element(page.getByTestId('some-list'))",
+        "\t\t\t.toMatchTextContent(",
+        "\t\t\t\t'tbd',",
+        "\t\t\t);",
+        "\t});",
+        "});",
+      );
       break;
     }
     default: {
