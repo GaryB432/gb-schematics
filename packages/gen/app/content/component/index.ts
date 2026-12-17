@@ -11,7 +11,7 @@ export function createComponentContent(
   destination: string,
   log: LoggingService,
 ): Record<string, string> {
-  let code_lines: string[];
+  const code_lines: string[] = [];
   const test_lines: string[] = [];
 
   const maybePascalName = options.pascalCaseFiles
@@ -68,11 +68,12 @@ export function createComponentContent(
     ];
   }
 
-  const tdex = [
-    " {",
-    propParts.map((f) => simpleSnakeCase(f[0])).join(", "),
-    " }",
-  ].join(" ");
+  const propsInterface = [
+    "interface Props {",
+    ...typedPropsLines,
+    "}",
+    "",
+  ].join("\n");
 
   const propDeclaration = [
     "let {",
@@ -82,21 +83,20 @@ export function createComponentContent(
 
   switch (options.language) {
     case "js": {
-      code_lines = [...propsShowLines, "console.log('use typescript!');"];
+      code_lines.push(...propsShowLines, "console.log('use typescript!');");
       break;
     }
     case "ts": {
-      code_lines = [
-        '<script lang="ts">',
-        "",
-        "interface Props {",
-        ...typedPropsLines,
-        "}",
-        "",
-        propParts.length > 0 ? propDeclaration : "",
-        "",
-        "</script>",
-      ];
+      if (propParts.length > 0) {
+        code_lines.push(
+          '<script lang="ts">',
+          "",
+          propParts.length > 0 ? propsInterface : "",
+          propParts.length > 0 ? propDeclaration : "",
+          "",
+          "</script>",
+        );
+      }
       if (options.prop.length > 0) {
         code_lines.push(...["<!-- ", ...specimen_declaration(true), "-->", ""]);
       }
@@ -125,7 +125,7 @@ export function createComponentContent(
         ...specimen_declaration(false).map((l) => "\t".concat(l)),
         "",
         "\tit('renders some list', async () => {",
-        `\t\tvoid render(${maybePascalName}, ${tdex});`,
+        `\t\tvoid render(${maybePascalName}, specimen);`,
         "",
         "\t\tawait expect",
         "\t\t\t.element(page.getByRole('article'))",
@@ -136,7 +136,7 @@ export function createComponentContent(
       break;
     }
     default: {
-      code_lines = ['// log.info("not implemented");'];
+      code_lines.push('// log.info("not implemented");');
       log.error("not implemented");
       break;
     }
