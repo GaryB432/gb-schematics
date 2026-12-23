@@ -11,7 +11,7 @@ export function createComponentContent(
   destination: string,
   log: LoggingService,
 ): Record<string, string> {
-  let code_lines: string[];
+  const code_lines: string[] = [];
   const test_lines: string[] = [];
 
   const maybePascalName = options.pascalCaseFiles
@@ -28,8 +28,8 @@ export function createComponentContent(
 
   const testPath = format({
     dir: destination,
-    ext,
-    name: maybePascalName.concat(".spec.svelte"),
+    ext: "ts",
+    name: maybePascalName.concat(".svelte.spec"),
   });
 
   const propParts = options.prop.map((propInfo) => propInfo.split(":"));
@@ -60,7 +60,20 @@ export function createComponentContent(
     return `\t${simpleSnakeCase(propParts[0])}: ${val},`;
   });
 
-  const massignments = ["const specimen: Props = {", ...assignments, "}"];
+  function specimen_declaration(ts = true) {
+    return [
+      ts ? "const specimen: Props = {" : "const specimen = {",
+      ...assignments,
+      "}",
+    ];
+  }
+
+  const propsInterface = [
+    "interface Props {",
+    ...typedPropsLines,
+    "}",
+    "",
+  ].join("\n");
 
   const propDeclaration = [
     "let {",
@@ -70,38 +83,60 @@ export function createComponentContent(
 
   switch (options.language) {
     case "js": {
-      code_lines = [...propsShowLines, "console.log('use typescript!');"];
+      code_lines.push(...propsShowLines, "console.log('use typescript!');");
       break;
     }
     case "ts": {
-      code_lines = [
-        '<script lang="ts">',
-        "",
-        "interface Props {",
-        ...typedPropsLines,
-        "}",
-        "",
-        propDeclaration,
-        "",
-        "</script>",
-        "",
-
-        ...["<!-- ", ...massignments, "-->"],
-        "",
+      if (propParts.length > 0) {
+        code_lines.push(
+          '<script lang="ts">',
+          "",
+          propParts.length > 0 ? propsInterface : "",
+          propParts.length > 0 ? propDeclaration : "",
+          "",
+          "</script>",
+        );
+      }
+      if (options.prop.length > 0) {
+        code_lines.push(...["<!-- ", ...specimen_declaration(true), "-->", ""]);
+      }
+      code_lines.push(
         "<article>",
         ...propsShowLines,
+        `${maybePascalName} works`,
         "</article>",
         "",
+      );
+      code_lines.push(
         "<style>",
         "\tarticle {",
         "\t\tborder: thin solid silver",
         "\t}",
         "</style>",
-      ];
+      );
+      test_lines.push(
+        "import { page } from 'vitest/browser';",
+        "import { describe, expect, it } from 'vitest';",
+        "import { render } from 'vitest-browser-svelte';",
+        "",
+        `import ${maybePascalName} from './${maybePascalName}.svelte';`,
+        "",
+        `describe('${maybePascalName}', () => {`,
+        ...specimen_declaration(false).map((l) => "\t".concat(l)),
+        "",
+        "\tit('renders some list', async () => {",
+        `\t\tvoid render(${maybePascalName}, specimen);`,
+        "",
+        "\t\tawait expect",
+        "\t\t\t.element(page.getByRole('article'))",
+        `\t\t\t.toMatchTextContent(/${maybePascalName} works/);`,
+        "\t});",
+        "});",
+      );
       break;
     }
     default: {
-      code_lines = ['// log.info("not implemented");'];
+      code_lines.push('// log.info("not implemented");');
       log.error("not implemented");
       break;
     }

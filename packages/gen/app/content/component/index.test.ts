@@ -1,11 +1,10 @@
 import { log } from "@clack/prompts";
-import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import { createComponentContent } from "./index.ts";
 
 describe("createComponentContent", () => {
-  test("ts component declares typed props", () => {
+  test("ts component declares typed props", (t) => {
     const content = createComponentContent(
       {
         language: "ts",
@@ -15,46 +14,33 @@ describe("createComponentContent", () => {
       "/a/b",
       log,
     );
-    const code = content["/a/b/my-card.svelte"].split("\n");
-
-    assert.equal(code[0], '<script lang="ts">');
-    assert.ok(code.includes("\ttitle: string;"));
-    assert.ok(code.includes("\tcount: number;"));
-    assert.ok(code.includes("\tdone: boolean;"));
-    assert.ok(code.includes("<article>"));
-    assert.ok(code.includes("{title}"));
+    t.assert.snapshot(content);
   });
 
-  test("pascalCaseFiles names the file in pascal case", () => {
+  test("pascalCaseFiles names the file in pascal case", (t) => {
     const content = createComponentContent(
       { language: "ts", name: "my-card", pascalCaseFiles: true, prop: [] },
       "/a/b",
       log,
     );
-    assert.ok("/a/b/MyCard.svelte" in content);
+    t.assert.snapshot(content);
   });
 
-  test("component without props generates no prop", () => {
+  test("component without props generates no prop", (t) => {
     const content = createComponentContent(
       { language: "ts", name: "card", prop: [] },
       "/a/b",
       log,
     );
-    const code = content["/a/b/card.svelte"];
-
-    assert.ok(!code.includes("undefined"));
-    assert.ok(code.includes("interface Props {\n}"));
+    t.assert.snapshot(content);
   });
 
-  test("js component logs a typescript nudge", () => {
+  test("js component logs a typescript nudge", (t) => {
     const content = createComponentContent(
       { language: "js", name: "card", prop: ["title"] },
       "/a/b",
       log,
     );
-    assert.deepEqual(content["/a/b/card.svelte"].split("\n"), [
-      "{title}",
-      "console.log('use typescript!');",
-    ]);
+    t.assert.snapshot(content);
   });
 });

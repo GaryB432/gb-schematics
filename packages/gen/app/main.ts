@@ -44,7 +44,7 @@ export async function main(rawArguments: string[]): Promise<void> {
       "The directory to create the component, relative to the project root",
     )
     .option(
-      "-r, --test-runner <runner>",
+      "-r, --runner, --test-runner <runner>",
       "Test runner to use for unit tests (vite or node or none)",
     )
     .option("--prop <name:type>", "Props")

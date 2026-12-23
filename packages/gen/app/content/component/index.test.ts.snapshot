@@ -1,0 +1,27 @@
+exports[`createComponentContent > component without props generates no prop 1`] = `
+{
+  "/a/b/card.svelte": "<article>\\ncard works\\n</article>\\n\\n<style>\\n\\tarticle {\\n\\t\\tborder: thin solid silver\\n\\t}\\n</style>",
+  "/a/b/card.svelte.spec.ts": "import { page } from 'vitest/browser';\\nimport { describe, expect, it } from 'vitest';\\nimport { render } from 'vitest-browser-svelte';\\n\\nimport card from './card.svelte';\\n\\ndescribe('card', () => {\\n\\tconst specimen = {\\n\\t}\\n\\n\\tit('renders some list', async () => {\\n\\t\\tvoid render(card, specimen);\\n\\n\\t\\tawait expect\\n\\t\\t\\t.element(page.getByRole('article'))\\n\\t\\t\\t.toMatchTextContent(/card works/);\\n\\t});\\n});"
+}
+`;
+
+exports[`createComponentContent > js component logs a typescript nudge 1`] = `
+{
+  "/a/b/card.svelte": "{title}\\nconsole.log('use typescript!');",
+  "/a/b/card.svelte.spec.ts": ""
+}
+`;
+
+exports[`createComponentContent > pascalCaseFiles names the file in pascal case 1`] = `
+{
+  "/a/b/MyCard.svelte": "<article>\\nMyCard works\\n</article>\\n\\n<style>\\n\\tarticle {\\n\\t\\tborder: thin solid silver\\n\\t}\\n</style>",
+  "/a/b/MyCard.svelte.spec.ts": "import { page } from 'vitest/browser';\\nimport { describe, expect, it } from 'vitest';\\nimport { render } from 'vitest-browser-svelte';\\n\\nimport MyCard from './MyCard.svelte';\\n\\ndescribe('MyCard', () => {\\n\\tconst specimen = {\\n\\t}\\n\\n\\tit('renders some list', async () => {\\n\\t\\tvoid render(MyCard, specimen);\\n\\n\\t\\tawait expect\\n\\t\\t\\t.element(page.getByRole('article'))\\n\\t\\t\\t.toMatchTextContent(/MyCard works/);\\n\\t});\\n});"
+}
+`;
+
+exports[`createComponentContent > ts component declares typed props 1`] = `
+{
+  "/a/b/my-card.svelte": "<script lang=\\"ts\\">\\n\\ninterface Props {\\n\\ttitle: string;\\n\\tcount: number;\\n\\tdone: boolean;\\n}\\n\\nlet { title, count, done  }: Props = $props();\\n\\n</script>\\n<!-- \\nconst specimen: Props = {\\n\\ttitle: \\"title\\",\\n\\tcount: NaN,\\n\\tdone: false,\\n}\\n-->\\n\\n<article>\\n{title}\\n{count}\\n{done}\\nmy-card works\\n</article>\\n\\n<style>\\n\\tarticle {\\n\\t\\tborder: thin solid silver\\n\\t}\\n</style>",
+  "/a/b/my-card.svelte.spec.ts": "import { page } from 'vitest/browser';\\nimport { describe, expect, it } from 'vitest';\\nimport { render } from 'vitest-browser-svelte';\\n\\nimport my-card from './my-card.svelte';\\n\\ndescribe('my-card', () => {\\n\\tconst specimen = {\\n\\t\\ttitle: \\"title\\",\\n\\t\\tcount: NaN,\\n\\t\\tdone: false,\\n\\t}\\n\\n\\tit('renders some list', async () => {\\n\\t\\tvoid render(my-card, specimen);\\n\\n\\t\\tawait expect\\n\\t\\t\\t.element(page.getByRole('article'))\\n\\t\\t\\t.toMatchTextContent(/my-card works/);\\n\\t});\\n});"
+}
+`;
