@@ -1,6 +1,7 @@
-import { log, select, text } from "@clack/prompts";
+import { select, text } from "@clack/prompts";
 import { styleText } from "node:util";
 
+import { log } from "./logger.ts";
 import { type ComponentOptions, type ModuleOptions } from "./types.ts";
 import {
   kindOptions,
