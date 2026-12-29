@@ -115,7 +115,7 @@ export function createValuesContent(
         case "vitest": {
           test_lines = [
             ...IMPORT_VITEST,
-            `import { add } from './${importPath}';`,
+            `import { add } from '${importPath.slice(0, -3)}';`,
             "",
             `describe('${options.name}', () => {`,
             "	it('should add', () => {",
