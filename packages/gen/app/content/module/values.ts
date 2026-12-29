@@ -48,14 +48,13 @@ export function createValuesContent(
       switch (options.testRunner) {
         case "node": {
           test_lines = [
-            "import assert from 'node:assert/strict';",
-            "import { describe, it } from 'node:test';",
+            "import { suite, test } from 'node:test';",
             "",
             `import { add } from '${importPath}';`,
             "",
-            `describe('${options.name}', () => {`,
-            "\tit('should add', () => {",
-            "\t\tassert.equal(add(3, 2, 1), 1 + 2 + 3);",
+            `suite('${options.name}', () => {`,
+            "\ttest('add', (t) => {",
+            "\t\tt.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
             "\t});",
             "});",
           ];
@@ -103,7 +102,7 @@ export function createValuesContent(
             `import { add } from '${importPath}';`,
             "",
             `suite('${options.name}', () => {`,
-            "\ttest('adds', (t) => {",
+            "\ttest('add', (t) => {",
             "\t\tt.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
             "\t});",
             "});",

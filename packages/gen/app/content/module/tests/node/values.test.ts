@@ -3,7 +3,7 @@ import { suite, test } from "node:test";
 import { log } from "../../../../logger.ts";
 import { createValuesContent } from "../../../module/values.ts";
 
-suite("createValuesContent vitest", () => {
+suite("createValuesContent node", () => {
   test("create Values Content ts", (t) => {
     const content = createValuesContent(
       {
@@ -44,5 +44,13 @@ suite("createValuesContent vitest", () => {
       "/a/b/sut.js",
       "/a/b/sut.test.js",
     ]);
+
+    t.assert.snapshot(
+      content["/a/b/sut.js"].replaceAll("\t", "   ").split("\n"),
+    );
+
+    t.assert.snapshot(
+      content["/a/b/sut.test.js"].replaceAll("\t", "   ").split("\n"),
+    );
   });
 });

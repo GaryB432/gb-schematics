@@ -1,4 +1,4 @@
-exports[`createValuesContent vitest > create Values Content ts 1`] = `
+exports[`createValuesContent node > create Values Content ts 1`] = `
 [
   "export function add(...addends: number[]): number {",
   "   return addends.reduce((a, b) => (a + b));",
@@ -10,14 +10,40 @@ exports[`createValuesContent vitest > create Values Content ts 1`] = `
 ]
 `;
 
-exports[`createValuesContent vitest > create Values Content ts 2`] = `
+exports[`createValuesContent node > create Values Content ts 2`] = `
 [
   "import { suite, test } from 'node:test';",
   "",
   "import { add } from './sut.ts';",
   "",
   "suite('sut', () => {",
-  "   test('adds', (t) => {",
+  "   test('add', (t) => {",
+  "      t.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
+  "   });",
+  "});"
+]
+`;
+
+exports[`createValuesContent node > createValuesContent js 1`] = `
+[
+  "export function add(...addends) {",
+  "   return addends.reduce((a, b) => (a + b));",
+  "}",
+  "",
+  "export function greet(greetee) {",
+  "   return \`sut says hello to \${greetee}\`;",
+  "}"
+]
+`;
+
+exports[`createValuesContent node > createValuesContent js 2`] = `
+[
+  "import { suite, test } from 'node:test';",
+  "",
+  "import { add } from './sut.js';",
+  "",
+  "suite('sut', () => {",
+  "   test('add', (t) => {",
   "      t.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
   "   });",
   "});"
