@@ -37,7 +37,7 @@ export function createValuesContent(
     case "js": {
       code_lines = [
         "export function add(...addends) {",
-        "\treturn addends.reduce((a, b) => (a += b));",
+        "\treturn addends.reduce((a, b) => (a + b));",
         "}",
         "",
         "export function greet(greetee) {",
@@ -48,14 +48,13 @@ export function createValuesContent(
       switch (options.testRunner) {
         case "node": {
           test_lines = [
-            "import assert from 'node:assert/strict';",
-            "import { describe, it } from 'node:test';",
+            "import { suite, test } from 'node:test';",
             "",
             `import { add } from '${importPath}';`,
             "",
-            `describe('${options.name}', () => {`,
-            "\tit('should add', () => {",
-            "\t\tassert.equal(add(3, 2, 1), 1 + 2 + 3);",
+            `suite('${options.name}', () => {`,
+            "\ttest('add', (t) => {",
+            "\t\tt.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
             "\t});",
             "});",
           ];
@@ -87,8 +86,8 @@ export function createValuesContent(
     }
     case "ts": {
       code_lines = [
-        "export function add(...addends: number[]) {",
-        "\treturn addends.reduce((a, b) => (a += b));",
+        "export function add(...addends: number[]): number {",
+        "\treturn addends.reduce((a, b) => (a + b));",
         "}",
         "",
         "export function greet(greetee: string): string {",
@@ -98,14 +97,13 @@ export function createValuesContent(
       switch (options.testRunner) {
         case "node": {
           test_lines = [
-            "import assert from 'node:assert/strict';",
-            "import { describe, it } from 'node:test';",
+            "import { suite, test } from 'node:test';",
             "",
             `import { add } from '${importPath}';`,
             "",
-            `describe('${options.name}', () => {`,
-            "\tit('should add', () => {",
-            "\t\tassert.equal(add(3, 2, 1), 1 + 2 + 3);",
+            `suite('${options.name}', () => {`,
+            "\ttest('add', (t) => {",
+            "\t\tt.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
             "\t});",
             "});",
           ];
@@ -115,9 +113,9 @@ export function createValuesContent(
         case "vitest": {
           test_lines = [
             ...IMPORT_VITEST,
-            `import { add } from './${options.name}.ts';`,
+            `import { add } from '${importPath.slice(0, -3)}';`,
             "",
-            `describe('oven', () => {`,
+            `describe('${options.name}', () => {`,
             "	it('should add', () => {",
             "		expect(add(3, 2, 1)).toEqual(1 + 2 + 3);",
             "	});",
