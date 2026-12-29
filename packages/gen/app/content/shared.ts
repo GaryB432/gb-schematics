@@ -1,4 +1,7 @@
-export const IMPORT_VITEST = ["import { describe, expect, it } from 'vitest';", ""];
+export const IMPORT_VITEST = [
+  "import { describe, expect, it } from 'vitest';",
+  "",
+];
 
 export function simplePascalCase(str: string): string {
   return str

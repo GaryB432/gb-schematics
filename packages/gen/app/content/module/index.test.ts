@@ -93,7 +93,7 @@ describe("createClassContent", () => {
     assert.deepEqual(content["/a/b/my-sut.ts"].split("\n"), [
       "export class MySut {",
       "\tpublic add(...addends: number[]): number {",
-      "\t\treturn addends.reduce((a, b) => (a += b));",
+      "\t\treturn addends.reduce((a, b) => (a + b));",
       "\t}",
       "",
       "\tpublic greet(greetee: string): string {",
@@ -147,8 +147,8 @@ describe("createValuesContent", () => {
       log,
     );
     assert.deepEqual(content["/a/b/sut.ts"].split("\n"), [
-      "export function add(...addends: number[]) {",
-      "\treturn addends.reduce((a, b) => (a += b));",
+      "export function add(...addends: number[]): number {",
+      "\treturn addends.reduce((a, b) => (a + b));",
       "}",
       "",
       "export function greet(greetee: string): string {",
@@ -182,7 +182,7 @@ describe("createValuesContent", () => {
     );
     assert.deepEqual(content["/a/b/sut.js"].split("\n"), [
       "export function add(...addends) {",
-      "\treturn addends.reduce((a, b) => (a += b));",
+      "\treturn addends.reduce((a, b) => (a + b));",
       "}",
       "",
       "export function greet(greetee) {",

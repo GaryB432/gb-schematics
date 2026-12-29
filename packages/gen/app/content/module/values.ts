@@ -37,7 +37,7 @@ export function createValuesContent(
     case "js": {
       code_lines = [
         "export function add(...addends) {",
-        "\treturn addends.reduce((a, b) => (a += b));",
+        "\treturn addends.reduce((a, b) => (a + b));",
         "}",
         "",
         "export function greet(greetee) {",
@@ -87,8 +87,8 @@ export function createValuesContent(
     }
     case "ts": {
       code_lines = [
-        "export function add(...addends: number[]) {",
-        "\treturn addends.reduce((a, b) => (a += b));",
+        "export function add(...addends: number[]): number {",
+        "\treturn addends.reduce((a, b) => (a + b));",
         "}",
         "",
         "export function greet(greetee: string): string {",
@@ -115,9 +115,9 @@ export function createValuesContent(
         case "vitest": {
           test_lines = [
             ...IMPORT_VITEST,
-            `import { add } from './${options.name}.ts';`,
+            `import { add } from './${importPath}';`,
             "",
-            `describe('oven', () => {`,
+            `describe('${options.name}', () => {`,
             "	it('should add', () => {",
             "		expect(add(3, 2, 1)).toEqual(1 + 2 + 3);",
             "	});",

@@ -42,7 +42,7 @@ export function createClassContent(
       code_lines = [
         `export class ${simplePascalCase(options.name)} {`,
         "\tadd(...addends) {",
-        "\t\treturn addends.reduce((a, b) => (a += b));",
+        "\t\treturn addends.reduce((a, b) => (a + b));",
         "\t}",
         "",
         "\tgreet(greetee) {",
@@ -96,7 +96,7 @@ export function createClassContent(
       code_lines = [
         `export class ${simplePascalCase(options.name)} {`,
         "\tpublic add(...addends: number[]): number {",
-        "\t\treturn addends.reduce((a, b) => (a += b));",
+        "\t\treturn addends.reduce((a, b) => (a + b));",
         "\t}",
         "",
         "\tpublic greet(greetee: string): string {",
