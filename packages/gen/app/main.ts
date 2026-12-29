@@ -1,7 +1,7 @@
-import { log } from "@clack/prompts";
 import { cac } from "cac";
 
 import { generateComponent, generateModule } from "./generation.ts";
+import { log } from "./logger.ts";
 import { resolveComponentOptions, resolveModuleOptions } from "./resolution.ts";
 import { type ComponentOptions, type ModuleOptions } from "./types.ts";
 import {

@@ -1,24 +1,13 @@
-import { Readable, Writable } from "node:stream";
+import { log as clack } from "@clack/prompts";
 
 export interface LoggingService {
-  error: (message: string, opts?: LogServiceOptions) => void;
-  info: (message: string, opts?: LogServiceOptions) => void;
-  message: (
-    message?: string | string[],
-    { output, secondarySymbol, spacing, symbol, withGuide }?: LogServiceOptions,
-  ) => void;
-  step: (message: string, opts?: LogServiceOptions) => void;
-  success: (message: string, opts?: LogServiceOptions) => void;
-  warn: (message: string, opts?: LogServiceOptions) => void;
-  warning: (message: string, opts?: LogServiceOptions) => void;
+  error: (message: string) => void;
+  info: (message: string) => void;
+  success: (message: string) => void;
 }
 
-type LogServiceOptions = {
-  input: Readable;
-  output: Writable;
-  secondarySymbol: string;
-  signal: AbortSignal;
-  spacing: number;
-  symbol: string;
-  withGuide: boolean;
+export const log: LoggingService = {
+  error: (message) => clack.error(message),
+  info: (message) => clack.info(message),
+  success: (message) => clack.success(message),
 };

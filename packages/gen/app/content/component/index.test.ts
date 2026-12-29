@@ -1,6 +1,6 @@
-import { log } from "@clack/prompts";
 import { describe, test } from "node:test";
 
+import { log } from "../../logger.ts";
 import { createComponentContent } from "./index.ts";
 
 describe("createComponentContent", () => {
