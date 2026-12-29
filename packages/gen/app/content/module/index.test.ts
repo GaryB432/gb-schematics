@@ -12,7 +12,6 @@ import {
 } from "../../validation.ts";
 import { createClassContent } from "./class.ts";
 import { createModuleContent } from "./index.ts";
-import { createValuesContent } from "./values.ts";
 
 describe.skip("fixtures", () => {
   for (const language of languageOptions) {
@@ -131,77 +130,5 @@ describe("createClassContent", () => {
         ),
       /not a testRunner/,
     );
-  });
-});
-
-describe("createValuesContent", () => {
-  describe("node test", () => {
-    test("create Values Content ts", () => {
-      const content = createValuesContent(
-        {
-          kind: "values",
-          language: "ts",
-          name: "sut",
-          testRunner: "node",
-        },
-        "/a/b",
-        log,
-      );
-      assert.deepEqual(content["/a/b/sut.ts"].split("\n"), [
-        "export function add(...addends: number[]): number {",
-        "\treturn addends.reduce((a, b) => (a + b));",
-        "}",
-        "",
-        "export function greet(greetee: string): string {",
-        "\treturn `sut says hello to ${greetee}`;",
-        "}",
-      ]);
-      assert.deepEqual(content["/a/b/sut.test.ts"].split("\n"), [
-        "import assert from 'node:assert/strict';",
-        "import { describe, it } from 'node:test';",
-        "",
-        "import { add } from './sut.ts';",
-        "",
-        "describe('sut', () => {",
-        "\tit('should add', () => {",
-        "\t\tassert.equal(add(3, 2, 1), 1 + 2 + 3);",
-        "\t});",
-        "});",
-      ]);
-    });
-
-    test("createValuesContent js", () => {
-      const content = createValuesContent(
-        {
-          kind: "values",
-          language: "js",
-          name: "sut",
-          testRunner: "node",
-        },
-        "/a/b",
-        log,
-      );
-      assert.deepEqual(content["/a/b/sut.js"].split("\n"), [
-        "export function add(...addends) {",
-        "\treturn addends.reduce((a, b) => (a + b));",
-        "}",
-        "",
-        "export function greet(greetee) {",
-        "\treturn `sut says hello to ${greetee}`;",
-        "}",
-      ]);
-      assert.deepEqual(content["/a/b/sut.test.js"].split("\n"), [
-        "import assert from 'node:assert/strict';",
-        "import { describe, it } from 'node:test';",
-        "",
-        "import { add } from './sut.js';",
-        "",
-        "describe('sut', () => {",
-        "\tit('should add', () => {",
-        "\t\tassert.equal(add(3, 2, 1), 1 + 2 + 3);",
-        "\t});",
-        "});",
-      ]);
-    });
   });
 });

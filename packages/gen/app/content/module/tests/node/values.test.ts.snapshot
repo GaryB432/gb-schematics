@@ -1,0 +1,25 @@
+exports[`createValuesContent vitest > create Values Content ts 1`] = `
+[
+  "export function add(...addends: number[]): number {",
+  "   return addends.reduce((a, b) => (a + b));",
+  "}",
+  "",
+  "export function greet(greetee: string): string {",
+  "   return \`sut says hello to \${greetee}\`;",
+  "}"
+]
+`;
+
+exports[`createValuesContent vitest > create Values Content ts 2`] = `
+[
+  "import { suite, test } from 'node:test';",
+  "",
+  "import { add } from './sut.ts';",
+  "",
+  "suite('sut', () => {",
+  "   test('adds', (t) => {",
+  "      t.assert.equal(add(3, 2, 1), 1 + 2 + 3);",
+  "   });",
+  "});"
+]
+`;
